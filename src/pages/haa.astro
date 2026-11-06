@@ -1,0 +1,226 @@
+---
+import { Image } from "astro:assets";
+import Me from "../images/me.jpg";
+import Item from "../components/Item.astro";
+import ItemGroup from "../components/ItemGroup.astro";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Jacob Jackson</title>
+  </head>
+  <body>
+    <div class="px-3 lg:mx-auto max-w-4xl mt-8 lg:mt-32 prose mb-32">
+      <div class="md:flex gap-3 not-prose">
+        <Image src={Me} alt="Me :)" class="rounded-md" width="96" height="96" />
+        <div class="">
+          <h1 class="text-5xl font-medium mb-0 text-balance">
+            Hi HAA, I'm&nbsp;<span
+              class="decoration-wavy underline decoration-orange-500"
+              >Jacob Jackson</span
+            >
+          </h1>
+          <div class="flex items-center gap-2 mt-3">
+            <a
+              href="https://github.com/AsyncBanana"
+              class="text-gray-400 hover:text-gray-500 duration-100"
+              aria-label="Github"><span class="i-cib-github w-6 h-6"></span></a
+            >
+            <a
+              href="https://www.linkedin.com/in/jacob-jackson-7b7985255/"
+              class="text-gray-400 hover:text-gray-500 duration-100"
+              aria-label="LinkedIn"
+              ><span class="i-cib-linkedin w-6 h-6"></span></a
+            >
+          </div>
+        </div>
+      </div>
+      <p>
+        I am a senior at The Potomac School, a builder, and a data systems
+        engineer. I have experience building high performance databases handling
+        petabytes of data, building apps with hundreds of thousands of users,
+        creating open source software used by the largest companies in the
+        world, and writing a <a href="https://byteofdev.com"
+          >data systems & software development blog</a
+        > read by hundreds of thousands of engineers. I also like bananas (just look
+        at my GitHub username) and trains.
+      </p>
+      <h2 class="text-4xl">Projects</h2>
+      <ItemGroup>
+        <Item
+          title="SATQuestionBank.org"
+          href="https://satquestionbank.org"
+          startTime={new Date("2024-10-01T04:00:00.000Z")}
+          >I built a testprep platform in use by 200,000+ students from 130+
+          countries using Cloudflare Workers backed by a Postgres database with
+          SolidStart and TailwindCSS/DaisyUI. I have managed integration with
+          90+ school districts across the US to offer satquestionbank.org as an
+          official tool.
+          <br />
+          (<a href="https://plausible.io/satquestionbank.org">Analytics</a>;
+          Note: excludes bots) The student count comes from internal database
+          records.
+        </Item>
+        <Item
+          title="Microdiff"
+          href="https://github.com/AsyncBanana/microdiff"
+          startTime={new Date("2021-10-01T04:00:00.000Z")}
+        >
+          I built a diffing algorithm for JavaScript that <a
+            href="https://github.com/AsyncBanana/microdiff#benchmarks"
+            >outperforms all known alternatives</a
+          > in both compressed code size and runtime speed. It is downloaded 5M+ times
+          weekly, has almost 4k stars, and is used by <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NDQyMzMyNzgxODU#:~:text=vercel%20%2F%20turborepo"
+            >Vercel</a
+          >, <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTIzNzYzMDY2Mjk#:~:text=NVIDIA%20%2F%20elements"
+            >NVIDIA</a
+          >, <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTExNzI3NjgyODY#:~:text=aws%20%2F%20context%2Dontology%2Daccelerator"
+            >AWS</a
+          >, <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTIyNDM5NTIzMzQ#:~:text=DataDog%20%2F%20browser%2Dsdk"
+            >Datadog</a
+          >, <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTIyODIzNjQ4MDY#:~:text=WordPress%20%2F%20openverse"
+            >WordPress</a
+          >, <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTIxNjk2MTUzNjY#:~:text=linuxfoundation%20%2F%20insights"
+            >the Linux Foundation</a
+          >, and a <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTE4MjEwNDU1ODA#:~:text=DSACMS%20%2F%20iv%2Dcbv%2Dpayroll"
+            >US government agency (CMS)</a
+          >, as well as frameworks like <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTEzMTc3MTc0NzI#:~:text=nuxt%20%2F%20nuxt"
+            >Nuxt</a
+          > and AI platforms like <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTEwNzAwNjAxNTA#:~:text=langflow%2Dai%20%2F%20langflow"
+            >Langflow</a
+          > and <a
+            href="https://github.com/AsyncBanana/microdiff/network/dependents?dependents_after=NTIzNzk4MDEwMDA#:~:text=langfuse%20%2F%20langfuse"
+            >Langfuse</a
+          >. I have integrated contributions from startup founders, company
+          engineers, and students to fix bugs and add features.
+        </Item>
+        <Item
+          title="ByteofDev"
+          href="https://byteofdev.com"
+          startTime={new Date("2021-08-01T04:00:00.000Z")}
+        >
+          I write a personal data systems and web development blog that has been
+          read by 300k+ developers. Articles have been featured by leading
+          software publications and voices like <a
+            href="https://www.youtube.com/watch?v=EeGCxH_0zx4">ThePrimeagen</a
+          > (<a href="https://www.youtube.com/watch?v=zmMDh0OQLY0">twice</a>)
+          and <a href="https://tldr.tech/webdev/2025-07-28">TLDR Web Dev</a>, as
+          well as <a
+            href="https://www.postgresql.org/message-id/aId7pEEVVXGPdZTH%40momjian.us"
+            >Postgres core team members</a
+          >. An article was cited by an <a
+            href="https://doi.org/10.1145/3589335.3652001"
+            >ACM Web Conference paper</a
+          >. Several have reached <a
+            href="https://news.ycombinator.com/from?site=byteofdev.com"
+            >#1 on Hacker News</a
+          >.
+          <br />
+          (<a href="https://plausible.io/byteofdev.com">Analytics</a>; Note:
+          excludes bots)
+        </Item>
+        <Item
+          title="JavaScripters"
+          href="https://discord.gg/fjnjMNdMEw"
+          startTime={new Date("2020-11-01T04:00:00.000Z")}
+        >
+          I manage JavaScripters, a JavaScript Discord group with 20k+ members,
+          where I frequently answer questions about programming, run mini
+          virtual hackathons with 100+ participants, and lead a team of 14
+          administrators to moderate content, run events, and build automation
+          software for the community.
+        </Item>
+      </ItemGroup>
+      <h2 class="text-4xl">Experience</h2>
+      <ItemGroup>
+        <Item
+          title="Software Engineer (Database Internals) at Cyberspatial"
+          startTime={new Date("2025-09-01T04:00:00.000Z")}
+        >
+          I was hired off of <a
+            href="https://byteofdev.com/posts/making-postgres-slow/"
+            >my blog posts</a
+          > on optimized database design to build databases for Cyberspatial's very
+          high bandwidth (tens of gigabytes per second of new data on a single node)
+          workload. I build custom Postgres extensions and dream up new ways to turn
+          Postgres into a higher-performance database.<br />
+          I created a new storage engine that improved ingest performance by 30% and
+          implemented adaptive query planning that reduced P99 query latency by 26x.
+          I also built Cyberspatial's internal database documentation to ensure other
+          engineers had access to knowledge on our data-related software.
+        </Item>
+        <Item
+          title="Technical Writer at Argot"
+          startTime={new Date("2022-02-01T04:00:00.000Z")}
+          endTime={new Date("2025-01-01T04:00:00.000Z")}
+          >I ghostwrote opinion articles and guides for developer tooling
+          companies and publications including the Deno blog, the Neon blog, and
+          Torc.dev.
+        </Item>
+      </ItemGroup>
+      <h2 class="text-4xl">Fun Facts</h2>
+      <div>
+        In no particular order:<br /><ul>
+          <li>
+            I carry a <a href="https://aranet.com/en/home/products/aranet4-home"
+              >CO2 monitor</a
+            > most places I go due to a mixture of curiosity and recognition of CO2's
+            impact on focus.
+          </li><li>
+            I am learning to shuffle. It is... a struggle, but it gives me an
+            excuse to listen to more UK Bass music.
+          </li>
+          <li>
+            I really like trains. Especially reliable ones that enable new urban
+            development (shout out DC Metro).
+          </li>
+          <li>
+            I am the proud owner of a bright pink Labubu that cost $30.
+            Originally for a costume contest, it now hangs off of my GPU's power
+            cable in a way that might not be great for said power cable.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="w-full bg-slate-100">
+      <div class="px-3 py-12 lg:mx-auto max-w-3xl m-auto">
+        <div
+          class="text-xl font-bold text-gray-700 decoration-wavy underline decoration-orange-500"
+        >
+          Jacob Jackson
+        </div>
+        <div class="text-gray-700">
+          ©2026 Jacob Jackson<br />All rights reversed
+        </div>
+        <div class="flex gap-2">
+          <a
+            href="https://github.com/AsyncBanana"
+            class="text-gray-400 hover:text-gray-500 duration-100"
+            aria-label="Github"><span class="i-cib-github w-6 h-6"></span></a
+          >
+          <a
+            href="https://www.linkedin.com/in/jacob-jackson-7b7985255/"
+            class="text-gray-400 hover:text-gray-500 duration-100"
+            aria-label="LinkedIn"
+            ><span class="i-cib-linkedin w-6 h-6"></span></a
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
